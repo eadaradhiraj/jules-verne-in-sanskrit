@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tables = document.querySelectorAll(".bilingual-table");
 
   tables.forEach((table) => {
-    const cells = table.querySelectorAll("td");
+    const cells = table.querySelectorAll("tbody td");
 
     const clearHighlights = () => {
       cells.forEach((cell) => {
@@ -18,11 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const pairGroup = clickedCell.closest(".sentence-pair");
+      const row = clickedCell.parentElement;
       clickedCell.classList.add("is-selected");
 
-      if (pairGroup) {
-        pairGroup.querySelectorAll("td").forEach((cell) => {
+      if (row) {
+        Array.from(row.cells).forEach((cell) => {
           if (cell !== clickedCell) {
             cell.classList.add("is-counterpart");
           }
