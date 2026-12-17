@@ -18,16 +18,16 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const colIndex = clickedCell.cellIndex;
-      const currentRow = clickedCell.parentElement;
-
+      const pairGroup = clickedCell.closest(".sentence-pair");
       clickedCell.classList.add("is-selected");
 
-      Array.from(table.rows).forEach((row) => {
-        if (row !== currentRow && row.cells[colIndex]) {
-          row.cells[colIndex].classList.add("is-counterpart");
-        }
-      });
+      if (pairGroup) {
+        pairGroup.querySelectorAll("td").forEach((cell) => {
+          if (cell !== clickedCell) {
+            cell.classList.add("is-counterpart");
+          }
+        });
+      }
     };
 
     cells.forEach((cell) => {

@@ -53,7 +53,7 @@ body {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 880px;
   margin: 2rem auto;
   padding: 0 1.5rem;
 }
@@ -132,12 +132,14 @@ body {
 }
 
 .bilingual-table td {
-  min-width: 190px;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--border);
+  padding: 0.85rem 1.25rem;
   vertical-align: top;
   cursor: pointer;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sentence-pair + .sentence-pair .sanskrit-row td {
+  border-top: 2px solid #cbd5e1;
 }
 
 .bilingual-table td:hover {
@@ -151,12 +153,15 @@ body {
 
 .sanskrit-row td {
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed #e5e7eb;
 }
 
 .english-row td {
   font-style: italic;
   color: #374151;
+  padding-top: 0.55rem;
 }
 
 .bilingual-table td.is-selected {
